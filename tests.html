@@ -320,6 +320,10 @@
 <script>
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-khogtnFjvjzRuv_ieBYJfx0TAxluM9OfoXlf72h9Yce14rdQu9_Xbmx3fnprk5Q30g/exec";
 
+var NETLIFY_REPOS = {
+    "final": "https://final2210.netlify.app"
+};
+
 var repoFilesCache = {};
 var sheetTestMeta = {};
 var userEmail = "";
@@ -541,7 +545,10 @@ function openRepoFiles(repoName) {
         var metaKey = repoName.toLowerCase() + "/" + fileName.toLowerCase();
         var subTitle = (sheetTestMeta[metaKey] && sheetTestMeta[metaKey].subject) ? sheetTestMeta[metaKey].subject : fileName;
 
-        var testUrl = "https://niteshbariya.github.io/" + repoName + "/" + fileName + userQuery;
+        var baseUrl = NETLIFY_REPOS[repoName]
+            ? NETLIFY_REPOS[repoName]
+            : ("https://niteshbariya.github.io/" + repoName);
+        var testUrl = baseUrl + "/" + fileName + userQuery;
 
         var fileCard = document.createElement("div");
         fileCard.className = "file-card";
@@ -589,7 +596,10 @@ function closeRepoFiles() {
 }
 
 function loadDirectQuestionPaper(repoName, fileName) {
-    var testUrl = "https://niteshbariya.github.io/" + repoName + "/" + fileName;
+    var baseUrl = NETLIFY_REPOS[repoName]
+        ? NETLIFY_REPOS[repoName]
+        : ("https://niteshbariya.github.io/" + repoName);
+    var testUrl = baseUrl + "/" + fileName;
     document.getElementById("modalHeading").innerText = repoName + "/" + fileName + " - પ્રશ્નપત્ર";
     document.getElementById("pdfDocSubject").innerText = repoName + "/" + fileName + " - કસોટી પ્રશ્નપત્ર";
     
