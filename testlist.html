@@ -333,6 +333,10 @@
 <script>
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-khogtnFjvjzRuv_ieBYJfx0TAxluM9OfoXlf72h9Yce14rdQu9_Xbmx3fnprk5Q30g/exec";
 
+var NETLIFY_REPOS = {
+    "final": "https://final2210.netlify.app"
+};
+
 var userEmail = (localStorage.getItem("portal_user_email") || "").toLowerCase().trim();
 var userName = localStorage.getItem("portal_user_name") || "વિદ્યાર્થી";
 
@@ -453,7 +457,10 @@ function openRepoTests(repo) {
     var userQuery = "?email=" + encodeURIComponent(userEmail) + "&name=" + encodeURIComponent(userName);
 
     tests.forEach(function(t, idx) {
-        var testUrl = "https://niteshbariya.github.io/" + t.repoName + "/" + t.fileName + userQuery;
+        var baseUrl = NETLIFY_REPOS[t.repoName]
+            ? NETLIFY_REPOS[t.repoName]
+            : ("https://niteshbariya.github.io/" + t.repoName);
+        var testUrl = baseUrl + "/" + t.fileName + userQuery;
         var statusHtml = t.isDone 
             ? '<span style="color:#059669; font-weight:800; font-size:12px; margin-right:10px;">✅ ગુણ: ' + t.score + ' (' + t.percentage + ')</span>'
             : '<span style="color:#dc2626; font-weight:800; font-size:12px; margin-right:10px;">⏳ બાકી</span>';
